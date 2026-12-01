@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SkillSwap - student-to-student skill sharing platform">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23212d3a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='32' fill='%23f2b705'%3ESS%3C/text%3E%3C/svg%3E">
+<title>SkillSwap | RV University</title>
+<!--
+  MINI PROJECT : SkillSwap - Student-to-Student Skill Sharing Platform
+  Course       : Web Technology | Theme: RV University (navy + gold + cream), same as the Lost & Found portal
+  Stack        : HTML5, CSS3, JavaScript (ES6), Bootstrap 5 (CDN), Node.js + SQLite backend
+  Pages        : Home, Discover Skills, Profile & Skills, Learning Requests, Dashboard, Admin Dashboard
+  Admin login  : admin@rvu.edu / admin123
+  Demo data    : none by default. Admin Dashboard has a "Load demo students" button (password demo123).
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<style>
+:root{--navy:#212d3a;--navy2:#2c3b4c;--gold:#d4a94f;--gold2:#f2b705;--brown:#8a5a0a;--cream:#f6efe0;--line:#e3d3ac;
+--bs-body-font-family:Calibri,"Segoe UI",Arial,sans-serif;--bs-body-color:#1f2933;--bs-link-color:var(--brown)}
+body{background:linear-gradient(135deg,#fdfbf6,#f6efe0) fixed;font-size:1.05rem}
+h1,h2,h3,h4,h5{font-family:"Times New Roman",Georgia,serif;font-weight:700;color:var(--navy)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.btn-primary{--bs-btn-color:var(--navy);--bs-btn-bg:var(--gold);--bs-btn-border-color:var(--gold);--bs-btn-hover-color:var(--navy);--bs-btn-hover-bg:#e2bd6c;--bs-btn-hover-border-color:#e2bd6c;--bs-btn-active-color:var(--navy);--bs-btn-active-bg:#c29a42;--bs-btn-active-border-color:#c29a42;font-weight:700}
+.btn-outline-primary{--bs-btn-color:var(--navy);--bs-btn-border-color:var(--navy);--bs-btn-hover-color:var(--gold);--bs-btn-hover-bg:var(--navy);--bs-btn-hover-border-color:var(--navy);--bs-btn-active-color:var(--gold);--bs-btn-active-bg:var(--navy);font-weight:600}
+.btn-navy{--bs-btn-color:var(--gold);--bs-btn-bg:var(--navy);--bs-btn-border-color:var(--navy);--bs-btn-hover-color:var(--navy);--bs-btn-hover-bg:var(--gold);--bs-btn-hover-border-color:var(--gold);font-weight:700}
+.site-nav{background:var(--navy);border-bottom:4px solid var(--gold)}
+.wordmark{display:inline-flex;flex-direction:column;line-height:1;text-decoration:none}
+.wordmark .rv,.wordmark .uni{font:800 1.15rem/1.1 Arial,sans-serif;color:#fff;letter-spacing:.5px}
+.wordmark .uni{border-bottom:3px solid var(--gold);padding-bottom:2px}
+.brand-title{font-family:"Times New Roman",Georgia,serif;color:var(--gold2);font-weight:700;font-size:1.25rem;border-left:2px solid var(--gold);padding-left:12px;margin-left:12px}
+.site-nav .nav-link{color:#e8edf2;font-weight:600}.site-nav .nav-link:hover,.site-nav .nav-link.on{color:var(--gold)}
+.hero{color:#fff;background:repeating-linear-gradient(115deg,rgba(212,169,79,.08) 0 2px,transparent 2px 22px),linear-gradient(135deg,var(--navy),var(--navy2) 60%,#3a4d63);padding:4rem 0 5.5rem}
+.hero h1{color:var(--gold2);font-size:clamp(2.2rem,6vw,3.6rem)}.hero .lead{max-width:620px;color:#e8edf2}
+.search-card{margin-top:-3rem;position:relative;z-index:5;background:#fff;border:1px solid var(--line);border-radius:1rem;box-shadow:0 10px 30px rgba(33,45,58,.18)}
+.section-tag{display:inline-block;max-width:100%;background:var(--navy);color:var(--gold2);font-size:clamp(1.25rem,3vw,1.6rem);padding:.45rem 2.4rem .45rem 1.2rem;margin-bottom:.6rem;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+.section-intro{color:#5b6773}
+.stat{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:.9rem;text-align:center;padding:1rem .5rem;height:100%}
+.stat strong{display:block;font:700 2rem "Times New Roman",Georgia,serif;color:var(--navy)}.stat span{color:var(--brown);font-weight:600;font-size:.9rem}
+.step-card{background:#f5ede0;border:1px solid var(--line);border-radius:1rem;padding:1.3rem;height:100%}
+.step-no{width:52px;height:52px;background:var(--navy);color:var(--gold);font:700 1.8rem/52px "Times New Roman",Georgia,serif;text-align:center;margin-bottom:.8rem;box-shadow:2px 3px 6px rgba(0,0,0,.25)}
+.item-card{border:1px solid var(--line);border-radius:1rem;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.item-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(33,45,58,.16)}
+.thumb{height:84px;display:flex;align-items:center;justify-content:center;font:700 2.4rem "Times New Roman",Georgia,serif;color:#fff;position:relative}
+.t1{background:linear-gradient(135deg,#2c3b4c,#6b829c)}.t2{background:linear-gradient(135deg,#8a5a0a,#e2bd6c)}.t3{background:linear-gradient(135deg,#1f5f4a,#7fc3a8)}.t4{background:linear-gradient(135deg,#6d3b5e,#d1a3c6)}
+.meta{font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--brown)}
+.progress{height:.55rem}.progress-bar{background:var(--gold)}
+.empty-box{background:#fff;border:2px dashed var(--line);border-radius:1rem;text-align:center;padding:2rem 1rem;color:#5b6773}
+.empty-box strong{display:block;font-size:1.2rem;color:var(--navy)}
+.tbl thead th{background:var(--navy);color:var(--gold2);text-transform:uppercase;font-size:.8rem;letter-spacing:1px;white-space:nowrap}
+.tbl td,.tbl th{vertical-align:middle}
+.form-box{background:#fff;border:1px solid var(--line);border-radius:1rem;box-shadow:0 8px 22px rgba(33,45,58,.08);padding:1.5rem}
+.form-control:focus,.form-select:focus{border-color:var(--gold);box-shadow:0 0 0 .25rem rgba(212,169,79,.3)}
+.form-check-input:checked{background-color:var(--navy);border-color:var(--navy)}
+.chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:2rem;padding:.25rem .9rem;margin:.15rem;font-weight:600;color:var(--navy)}
+footer{background:var(--navy);color:#cfd6de;border-radius:28px 28px 0 0;border-bottom:6px solid var(--gold);margin-top:3rem}
+footer h3{color:var(--gold2);font-size:1.15rem}.copyright{border-top:1px solid #3a4b5d;font-size:.85rem}
+@media(max-width:767.98px){.brand-title{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="navbar navbar-expand-lg site-nav sticky-top" data-bs-theme="dark" aria-label="Main navigation">
+<div class="container">
+  <a class="navbar-brand d-flex align-items-center" href="#" data-v="home">
+    <span class="wordmark" aria-label="RV University"><span class="rv">RV</span><span class="uni">UNIVERSITY</span></span>
+    <span class="brand-title">SkillSwap</span>
+  </a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="mainNav">
+    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+      <li class="nav-item"><a class="nav-link" href="#home" data-v="home">Home</a></li>
+      <li class="nav-item usr" hidden><a class="nav-link" href="#dash" data-v="dash">Dashboard</a></li>
+      <li class="nav-item not-adm"><a class="nav-link" href="#discover" data-v="discover">Discover Skills</a></li>
+      <li class="nav-item usr" hidden><a class="nav-link" href="#skills" data-v="skills">Profile &amp; Skills</a></li>
+      <li class="nav-item usr" hidden><a class="nav-link" href="#reqs" data-v="reqs">Requests</a></li>
+      <li class="nav-item adm" hidden><a class="nav-link" href="#admin" data-v="admin">Admin Dashboard</a></li>
+      <li class="nav-item guest ms-lg-2"><button class="btn btn-primary btn-sm px-3" data-a="auth">Register / Login</button></li>
+      <li class="nav-item auth ms-lg-2" hidden><button class="btn btn-outline-light btn-sm px-3" data-a="logout">Log out (<span id="who"></span>)</button></li>
+    </ul>
+  </div>
+</div>
+</nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero"><div class="container">
+    <h1>Learn one skill.<br>Teach one skill.</h1>
+    <p class="lead">SkillSwap helps RV University students teach what they know and learn what they need, directly from fellow students. Free, friendly and student-led.</p>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-primary btn-lg" data-a="auth">Get started</button>
+      <button class="btn btn-outline-light btn-lg" data-v="discover">Discover skills</button>
+    </div>
+  </div></div>
+  <div class="container">
+    <form class="search-card p-3" id="homeSearch" role="search">
+      <div class="row g-2 align-items-end">
+        <div class="col-12 col-md"><label for="hq" class="form-label fw-semibold mb-1">What do you want to learn?</label>
+          <input type="search" class="form-control" id="hq" placeholder="e.g. Python, photography, design"></div>
+        <div class="col-12 col-md-auto"><button class="btn btn-navy w-100 px-4">Find a mentor</button></div>
+      </div>
+    </form>
+
+    <div class="mt-5">
+      <h2 class="section-tag">How It Works</h2>
+      <p class="section-intro">From sign-up to learning together in four steps.</p>
+      <ol class="row g-3 list-unstyled">
+        <li class="col-12 col-md-6 col-lg-3"><div class="step-card"><div class="step-no">1</div><h3 class="h4">Register</h3><p class="mb-0">Create an account and add your name, year and interests.</p></div></li>
+        <li class="col-12 col-md-6 col-lg-3"><div class="step-card"><div class="step-no">2</div><h3 class="h4">List skills</h3><p class="mb-0">Add skills you can teach and skills you want to learn.</p></div></li>
+        <li class="col-12 col-md-6 col-lg-3"><div class="step-card"><div class="step-no">3</div><h3 class="h4">Get matched</h3><p class="mb-0">Search and filter. Every skill shows a match score out of 100.</p></div></li>
+        <li class="col-12 col-md-6 col-lg-3"><div class="step-card"><div class="step-no">4</div><h3 class="h4">Request</h3><p class="mb-0">Ask a mentor. They accept or reject and you learn together.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="row g-4 mt-2">
+      <div class="col-lg-7">
+        <h2 class="section-tag">Skill Categories</h2>
+        <p class="mb-1 fw-semibold">Technical</p><div id="chipsT"></div>
+        <p class="mb-1 mt-2 fw-semibold">Non-technical</p><div id="chipsN"></div>
+      </div>
+      <div class="col-lg-5">
+        <div class="form-box">
+          <h3 class="h5">How the match score works</h3>
+          <p class="small text-secondary">A fixed set of rules computed by the server. It is not AI or machine learning.</p>
+          <ul class="mb-2"><li>Same skill keyword: <b>40</b></li><li>Same category: <b>25</b></li><li>Same proficiency: <b>15</b></li><li>Same learning mode: <b>20</b></li></ul>
+          <p class="mb-0 small">Maximum score: <b>100</b></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD (student) -->
+<section class="view container pt-4" id="v-dash" hidden>
+  <h2 class="section-tag">Student Dashboard</h2>
+  <p class="section-intro" id="dashHi"></p>
+  <div class="row g-3 mb-4" id="dashStats"></div>
+  <div class="row g-4">
+    <div class="col-lg-6"><h3 class="h4">Recent requests</h3><div id="dashReqs"></div></div>
+    <div class="col-lg-6"><h3 class="h4">Suggested matches</h3><div id="dashSug"></div></div>
+  </div>
+</section>
+
+<!-- DISCOVER -->
+<section class="view container pt-4" id="v-discover" hidden>
+  <h2 class="section-tag">Discover Skills</h2>
+  <p class="section-intro">Find students who can teach what you want to learn. Best matches come first.</p>
+  <div class="row g-2 align-items-end mb-3">
+    <div class="col-12 col-md"><label for="q" class="form-label fw-semibold mb-1">Search skills</label>
+      <input type="search" class="form-control" id="q" placeholder="Skill, category or mentor"></div>
+    <div class="col-12 col-md-4 col-lg-3"><label for="fc" class="form-label fw-semibold mb-1">Category</label>
+      <select class="form-select" id="fc"></select></div>
+    <div class="col-12 col-lg-auto">
+      <div class="btn-group w-100" id="grp" role="group" aria-label="Filter by group">
+        <button type="button" class="btn btn-outline-primary active" data-g="">All</button>
+        <button type="button" class="btn btn-outline-primary" data-g="T">Technical</button>
+        <button type="button" class="btn btn-outline-primary" data-g="N">Non-technical</button>
+      </div>
+    </div>
+  </div>
+  <p class="text-secondary small" id="count" aria-live="polite"></p>
+  <div class="row g-3" id="cards"></div>
+</section>
+
+<!-- PROFILE & SKILLS -->
+<section class="view container pt-4" id="v-skills" hidden>
+  <h2 class="section-tag">Profile &amp; Skills</h2>
+  <p class="section-intro">Fields marked <span class="text-danger">*</span> are required.</p>
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <form class="form-box needs-validation mb-4" id="profForm" novalidate>
+        <h3 class="h5">My profile</h3>
+        <div class="mb-3"><label for="pn" class="form-label fw-semibold">Full name <span class="text-danger">*</span></label>
+          <input class="form-control" id="pn" required minlength="3" pattern="[A-Za-z ]+"><div class="invalid-feedback">Letters and spaces only, at least 3 characters.</div></div>
+        <div class="mb-3"><label for="py" class="form-label fw-semibold">Year</label><select class="form-select" id="py"></select></div>
+        <div class="mb-3"><label for="pi" class="form-label fw-semibold">Interests</label><textarea class="form-control" id="pi" rows="2" placeholder="e.g. coding, photography, music"></textarea></div>
+        <button class="btn btn-primary w-100">Save profile</button>
+      </form>
+      <form class="form-box needs-validation" id="skillForm" novalidate>
+        <h3 class="h5">Add a skill</h3>
+        <div class="mb-3">
+          <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="kind" id="kT" value="teach" checked><label class="form-check-label" for="kT">I can teach</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="kind" id="kL" value="learn"><label class="form-check-label" for="kL">I want to learn</label></div>
+        </div>
+        <div class="mb-3"><label for="sn" class="form-label fw-semibold">Skill <span class="text-danger">*</span></label>
+          <input class="form-control" id="sn" required minlength="2" placeholder="e.g. Python"><div class="invalid-feedback">Enter the skill name.</div></div>
+        <div class="mb-3"><label for="sc" class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+          <select class="form-select" id="sc" required></select><div class="invalid-feedback">Please select a category.</div></div>
+        <div class="row g-2 mb-3">
+          <div class="col-6"><label for="sl" class="form-label fw-semibold">Proficiency</label><select class="form-select" id="sl"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+          <div class="col-6"><label for="sm" class="form-label fw-semibold">Learning mode</label><select class="form-select" id="sm"><option>Online</option><option>Offline</option></select></div>
+        </div>
+        <button class="btn btn-primary w-100">Add skill</button>
+      </form>
+    </div>
+    <div class="col-lg-7">
+      <h3 class="h4">Skills I teach</h3><div id="listT" class="mb-4"></div>
+      <h3 class="h4">Skills I want to learn</h3><div id="listL"></div>
+    </div>
+  </div>
+</section>
+
+<!-- REQUESTS -->
+<section class="view container pt-4" id="v-reqs" hidden>
+  <h2 class="section-tag">Learning Requests</h2>
+  <p class="section-intro">Accept or reject requests from other students, and track the ones you sent.</p>
+  <h3 class="h4">Received</h3><div id="recv" class="mb-4"></div>
+  <h3 class="h4">Sent</h3><div id="sent"></div>
+</section>
+
+<!-- ADMIN -->
+<section class="view container pt-4" id="v-admin" hidden>
+  <h2 class="section-tag">Admin Dashboard</h2>
+  <p class="section-intro">Monitor students, skills and requests.</p>
+  <div class="row g-3 mb-4" id="admStats"></div>
+  <h3 class="h4">Students</h3><div id="admStu" class="mb-4"></div>
+  <h3 class="h4">All requests</h3><div id="admReq" class="mb-3"></div>
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-outline-primary btn-sm" data-a="demo">Load demo students</button>
+    <button class="btn btn-outline-danger btn-sm" data-a="wipe">Clear all data</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+<div class="container pt-4 pb-3"><div class="row g-4">
+  <div class="col-12 col-md-7"><h3>SkillSwap</h3><p>A Web Technology mini project by Chaitanya, Vidhmayi K V, Vidyashree N and Vijay Prajwal. Built with HTML5, CSS3, JavaScript, Bootstrap 5, Node.js and SQLite.</p></div>
+  <div class="col-12 col-md-5"><h3>Shared Backend</h3><p class="mb-0">All student accounts, skills, and learning requests are saved in the shared SkillSwap server database so students on any PC see live updates.</p></div>
+</div></div>
+<p class="copyright text-center py-3 mb-0">&copy; 2026 SkillSwap &middot; RV University, Mysuru &middot; Department of CSE (AI&amp;ML)</p>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authTitle" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h3 class="modal-title h5" id="authTitle">Log in</h3><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body">
+    <form id="loginForm" class="needs-validation" novalidate>
+      <div class="mb-3"><label for="le" class="form-label fw-semibold">Email</label><input type="email" class="form-control" id="le" required><div class="invalid-feedback">Enter a valid email.</div></div>
+      <div class="mb-3"><label for="lp" class="form-label fw-semibold">Password</label><input type="password" class="form-control" id="lp" required><div class="invalid-feedback">Enter your password.</div></div>
+      <button class="btn btn-primary w-100">Log in</button>
+      <p class="small mt-3 mb-0">New here? <a href="#" data-a="toReg">Create an account</a></p>
+    </form>
+    <form id="regForm" class="needs-validation" novalidate hidden>
+      <div class="mb-3"><label for="rn" class="form-label fw-semibold">Full name</label><input class="form-control" id="rn" required minlength="3" pattern="[A-Za-z ]+"><div class="invalid-feedback">Letters and spaces only, at least 3 characters.</div></div>
+      <div class="mb-3"><label for="re" class="form-label fw-semibold">Email</label><input type="email" class="form-control" id="re" required><div class="invalid-feedback">Enter a valid email.</div></div>
+      <div class="mb-3"><label for="ry" class="form-label fw-semibold">Year</label><select class="form-select" id="ry"></select></div>
+      <div class="mb-3"><label for="rp" class="form-label fw-semibold">Password</label><input type="password" class="form-control" id="rp" required minlength="6"><div class="invalid-feedback">At least 6 characters.</div></div>
+      <button class="btn btn-primary w-100">Create account</button>
+      <p class="small mt-3 mb-0">Already registered? <a href="#" data-a="toLogin">Log in</a></p>
+    </form>
+  </div>
+</div></div></div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="cfT" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered modal-sm"><div class="modal-content">
+  <div class="modal-header"><h3 class="modal-title h5" id="cfT">Are you sure?</h3><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body" id="cfText"></div>
+  <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-danger" id="cfYes">Delete</button></div>
+</div></div></div>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+<div id="toast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+  <div class="d-flex"><div class="toast-body" id="toastBody"></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CATS = { "Programming":"T", "Web Development":"T", "Designing":"N", "Communication":"N", "Photography":"N", "Video Editing":"N" };
+const YEARS = ["First year","Second year","Third year","Final year"];
+const BADGE = { pending:"text-bg-warning", accepted:"text-bg-success", rejected:"text-bg-danger" };
+
+let currentUser = null;
+let discoverItems = [];
+let view = "home", grp = "", onYes = null;
+
+const toast = m => { $("toastBody").textContent = m; bootstrap.Toast.getOrCreateInstance($("toast"), { delay:3000 }).show(); };
+const modal = id => bootstrap.Modal.getOrCreateInstance($(id));
+const ask = (msg, yes, fn) => { $("cfText").textContent = msg; $("cfYes").textContent = yes; onYes = fn; modal("confirmModal").show(); };
+const valid = f => f.checkValidity() || (f.classList.add("was-validated"), false);
+const opts = (arr, first) => (first ? `<option value="">${first}</option>` : "") + arr.map(a => `<option>${esc(a)}</option>`).join("");
+
+async function api(url, options = {}) {
+  const res = await fetch(url, {
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    ...options
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+
+const empty = (a, b) => `<div class="empty-box"><strong>${a}</strong>${b}</div>`;
+const stat = (n, label, col = "col-6 col-lg-3") => `<div class="${col}"><div class="stat"><strong>${n}</strong><span>${label}</span></div></div>`;
+const table = (head, body) => `<div class="table-responsive"><table class="table table-striped table-bordered bg-white text-center mb-0 tbl"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
+const badge = s => `<span class="badge ${BADGE[s]}">${s[0].toUpperCase() + s.slice(1)}</span>`;
+
+const card = ({ m, t, s, requestStatus }) => {
+  const btn = requestStatus
+    ? `<button class="btn btn-outline-primary btn-sm w-100" disabled>Request ${esc(requestStatus)}</button>`
+    : `<button class="btn btn-outline-primary btn-sm w-100" data-a="request" data-m="${esc(m.id)}" data-s="${esc(t.name)}">${currentUser ? "Request this skill" : "Log in to request"}</button>`;
+  const thumbIdx = Math.max(0, Object.keys(CATS).indexOf(t.cat)) % 4 + 1;
+  return `<div class="col-12 col-md-6 col-xl-4"><article class="card item-card h-100">
+    <div class="thumb t${thumbIdx}" aria-hidden="true">${esc(t.name[0].toUpperCase())}</div>
+    <div class="card-body d-flex flex-column">
+      <span class="meta">${esc(t.cat)} &middot; ${esc(t.level)} &middot; ${esc(t.mode)}</span>
+      <h4 class="h5 mt-1">${esc(t.name)}</h4>
+      <p class="small mb-2">Taught by ${esc(m.name)}${m.year ? ", " + esc(m.year) : ""}</p>
+      <div class="small fw-semibold mb-1">Match score: ${s} / 100${currentUser ? "" : " (log in for personal score)"}</div>
+      <div class="progress mb-3" role="progressbar" aria-label="Match score" aria-valuenow="${s}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:${s}%"></div></div>
+      <div class="mt-auto">${btn}</div>
+    </div></article></div>`;
+};
+
+const skillList = (u, kind) => u[kind].length
+  ? `<ul class="list-group">${u[kind].map(s => `<li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+      <span><b>${esc(s.name)}</b><br><small class="text-secondary">${esc(s.cat)} &middot; ${esc(s.level)} &middot; ${esc(s.mode)}</small></span>
+      <button class="btn btn-outline-danger btn-sm" data-a="delskill" data-id="${esc(s.id)}" aria-label="Remove ${esc(s.name)}">Remove</button></li>`).join("")}</ul>`
+  : empty("Nothing here yet", "Use the form to add a skill.");
+
+const reqTable = (list, recv) => list.length
+  ? table(["Date", "Skill", recv ? "From" : "Mentor", "Status", recv ? "Action" : ""], list.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.skill)}</td><td>${esc(recv ? r.fromName : r.toName)}</td><td>${badge(r.status)}</td>
+      <td>${recv && r.status === "pending" ? `<button class="btn btn-sm btn-primary me-1" data-a="acc" data-id="${esc(r.id)}">Accept</button><button class="btn btn-sm btn-outline-danger" data-a="rej" data-id="${esc(r.id)}">Reject</button>` : ""}</td></tr>`).join(""))
+  : empty("No requests", recv ? "Requests from other students will appear here." : "Find a skill in Discover Skills and send a request.");
+
+const filterDiscover = () => {
+  const q = $("q").value.trim().toLowerCase(), c = $("fc").value;
+  const list = discoverItems.filter(({ m, t }) => (!grp || CATS[t.cat] === grp) && (!c || t.cat === c) && (!q || `${t.name} ${t.cat} ${m.name}`.toLowerCase().includes(q)));
+  $("count").textContent = list.length ? `Showing ${list.length} skill${list.length > 1 ? "s" : ""}` : "";
+  $("cards").innerHTML = list.length ? list.map(x => card(x)).join("") : `<div class="col-12">${empty("No skills found", "Try another keyword, or ask friends to join and list what they teach.")}</div>`;
+};
+
+const R = {
+  async home() {
+    const chip = g => Object.keys(CATS).filter(c => CATS[c] === g).map(c => `<span class="chip">${c}</span>`).join("");
+    $("chipsT").innerHTML = chip("T"); $("chipsN").innerHTML = chip("N");
+  },
+  async dash() {
+    const u = currentUser;
+    $("dashHi").textContent = `Welcome, ${u.name}. Here is your activity.`;
+    const data = await api("/api/dashboard");
+    $("dashStats").innerHTML =
+      stat(data.stats.skillsListed, "Skills listed") +
+      stat(data.stats.pendingRequests, "Pending requests") +
+      stat(data.stats.requestsSent, "Requests sent") +
+      stat(data.stats.suggestedMatches, "Suggested matches");
+    const rec = data.recentRequests;
+    $("dashReqs").innerHTML = rec.length
+      ? `<ul class="list-group">${rec.map(r => `<li class="list-group-item d-flex justify-content-between align-items-center"><span>${esc(r.skill)}<br><small class="text-secondary">${r.from === u.id ? "To " + esc(r.toName) : "From " + esc(r.fromName)}</small></span>${badge(r.status)}</li>`).join("")}</ul>`
+      : empty("No requests yet", "Send your first request from Discover Skills.");
+    const sug = data.suggestions;
+    $("dashSug").innerHTML = sug.length
+      ? `<ul class="list-group">${sug.map(x => `<li class="list-group-item d-flex justify-content-between align-items-center"><span>${esc(x.t.name)}<br><small class="text-secondary">${esc(x.m.name)}</small></span><span class="badge text-bg-dark">${x.s} / 100</span></li>`).join("")}</ul>`
+      : empty("No suggestions yet", "Add skills you want to learn under Profile &amp; Skills.");
+  },
+  async discover() {
+    const data = await api("/api/discover");
+    discoverItems = data.items;
+    filterDiscover();
+  },
+  async skills() {
+    const u = currentUser;
+    if (!$("pn").dataset.set) { $("pn").value = u.name; $("py").value = u.year; $("pi").value = u.interests; $("pn").dataset.set = 1; }
+    $("listT").innerHTML = skillList(u, "teach");
+    $("listL").innerHTML = skillList(u, "learn");
+  },
+  async reqs() {
+    const data = await api("/api/requests");
+    $("recv").innerHTML = reqTable(data.received, true);
+    $("sent").innerHTML = reqTable(data.sent, false);
+  },
+  async admin() {
+    const data = await api("/api/admin/overview");
+    $("admStats").innerHTML =
+      stat(data.stats.students, "Registered students") +
+      stat(data.stats.totalSkills, "Total skills") +
+      stat(data.stats.totalRequests, "Total requests") +
+      stat(data.stats.pendingRequests, "Pending requests");
+    $("admStu").innerHTML = data.students.length
+      ? table(["Name", "Email", "Year", "Teaches", "Learns"], data.students.map(u => `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.year)}</td><td>${u.teachCount}</td><td>${u.learnCount}</td></tr>`).join(""))
+      : empty("No students yet", "Students appear here after they register.");
+    $("admReq").innerHTML = data.requests.length
+      ? table(["Date", "Skill", "From", "Mentor", "Status"], data.requests.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.skill)}</td><td>${esc(r.fromName)}</td><td>${esc(r.toName)}</td><td>${badge(r.status)}</td></tr>`).join(""))
+      : empty("No requests yet", "Requests appear here as students send them.");
+  }
+};
+
+const nav = () => {
+  const u = currentUser;
+  document.querySelectorAll(".guest").forEach(e => e.hidden = !!u);
+  document.querySelectorAll(".auth").forEach(e => e.hidden = !u);
+  document.querySelectorAll(".usr").forEach(e => e.hidden = !(u && !u.admin));
+  document.querySelectorAll(".not-adm").forEach(e => e.hidden = !!(u && u.admin));
+  document.querySelectorAll(".adm").forEach(e => e.hidden = !(u && u.admin));
+  if (u) $("who").textContent = u.name.split(" ")[0];
+  document.querySelectorAll("[data-v].nav-link").forEach(a => a.classList.toggle("on", a.dataset.v === view));
+};
+
+const VALID_VIEWS = new Set(["home", "dash", "discover", "skills", "reqs", "admin"]);
+
+const go = async (v, updateHash = true) => {
+  const u = currentUser;
+  if (!VALID_VIEWS.has(v)) v = "home";
+  if (v !== "home" && v !== "discover" && !u) { toast("Please log in first"); $("authTitle").textContent = "Log in"; modal("authModal").show(); return; }
+  if (u && u.admin && v !== "home") v = "admin";
+  if (v === "admin" && !(u && u.admin)) v = "home";
+  view = v;
+  if (updateHash && location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
+  document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "v-" + v);
+  nav();
+  scrollTo(0, 0);
+  const c = bootstrap.Collapse.getInstance($("mainNav")); if (c) c.hide();
+  try {
+    await R[v]();
+  } catch (err) {
+    toast(err.message);
+  }
+};
+
+window.addEventListener("hashchange", () => {
+  const next = location.hash.replace(/^#/, "").toLowerCase() || "home";
+  if (VALID_VIEWS.has(next) && next !== view) go(next, false);
+});
+
+document.addEventListener("click", async e => {
+  const v = e.target.closest("[data-v]");
+  if (v) { e.preventDefault(); go(v.dataset.v === "dash" && currentUser && currentUser.admin ? "admin" : v.dataset.v); return; }
+  const b = e.target.closest("[data-a]");
+  if (!b) return;
+  e.preventDefault();
+  const a = b.dataset.a;
+
+  try {
+    if (a === "auth" || a === "toLogin" || a === "toReg") {
+      const reg = a === "toReg" || (a === "auth" && b.textContent.includes("Get started"));
+      $("loginForm").hidden = reg; $("regForm").hidden = !reg;
+      $("authTitle").textContent = reg ? "Create account" : "Log in";
+      modal("authModal").show();
+    }
+    if (a === "logout") {
+      await api("/api/auth/logout", { method: "POST" });
+      currentUser = null;
+      $("pn").dataset.set = "";
+      await go("home");
+      toast("Logged out");
+    }
+    if (a === "request") {
+      if (!currentUser) {
+        $("loginForm").hidden = false; $("regForm").hidden = true;
+        $("authTitle").textContent = "Log in";
+        modal("authModal").show();
+        toast("Log in or register to send a learning request");
+        return;
+      }
+      const data = await api("/api/requests", {
+        method: "POST",
+        body: JSON.stringify({ toUserId: b.dataset.m, skillName: b.dataset.s })
+      });
+      await R[view]();
+      toast(`Request sent to ${data.mentorName}`);
+    }
+    if (a === "acc" || a === "rej") {
+      const status = a === "acc" ? "accepted" : "rejected";
+      await api(`/api/requests/${encodeURIComponent(b.dataset.id)}`, {
+        method: "PATCH",
+        body: JSON.stringify({ status })
+      });
+      await R[view]();
+      toast(`Request ${status}`);
+    }
+    if (a === "delskill") {
+      const data = await api(`/api/skills/${encodeURIComponent(b.dataset.id)}`, { method: "DELETE" });
+      currentUser = data.user;
+      await R[view]();
+      toast("Skill removed");
+    }
+    if (a === "demo") {
+      await api("/api/admin/demo", { method: "POST" });
+      await R[view]();
+      toast("Demo students added (password: demo123)");
+    }
+    if (a === "wipe") {
+      ask("Delete ALL students, skills and requests? This cannot be undone.", "Delete all", async () => {
+        try {
+          await api("/api/admin/wipe", { method: "POST" });
+          await R[view]();
+          toast("All data cleared");
+        } catch (err) {
+          toast(err.message);
+        }
+      });
+    }
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
+$("cfYes").addEventListener("click", () => { modal("confirmModal").hide(); if (onYes) onYes(); onYes = null; });
+
+$("q").addEventListener("input", () => filterDiscover());
+$("fc").addEventListener("change", () => filterDiscover());
+$("grp").addEventListener("click", e => {
+  const b = e.target.closest("[data-g]"); if (!b) return;
+  grp = b.dataset.g;
+  document.querySelectorAll("#grp button").forEach(x => x.classList.toggle("active", x === b));
+  filterDiscover();
+});
+$("homeSearch").addEventListener("submit", e => {
+  e.preventDefault();
+  $("q").value = $("hq").value; go("discover");
+});
+
+$("regForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!valid($("regForm"))) return;
+  try {
+    const data = await api("/api/auth/register", {
+      method: "POST",
+      body: JSON.stringify({
+        name: $("rn").value.trim(),
+        email: $("re").value.trim().toLowerCase(),
+        year: $("ry").value,
+        password: $("rp").value
+      })
+    });
+    currentUser = data.user;
+    $("regForm").reset(); $("regForm").classList.remove("was-validated");
+    modal("authModal").hide(); $("pn").dataset.set = "";
+    await go("skills");
+    toast("Welcome! Add the skills you teach and want to learn.");
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!valid($("loginForm"))) return;
+  try {
+    const data = await api("/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify({
+        email: $("le").value.trim().toLowerCase(),
+        password: $("lp").value
+      })
+    });
+    currentUser = data.user;
+    $("loginForm").reset(); $("loginForm").classList.remove("was-validated");
+    modal("authModal").hide(); $("pn").dataset.set = "";
+    await go("dash");
+    toast(`Welcome back, ${currentUser.name.split(" ")[0]}`);
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
+$("profForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!valid($("profForm"))) return;
+  try {
+    const data = await api("/api/profile", {
+      method: "PUT",
+      body: JSON.stringify({
+        name: $("pn").value.trim(),
+        year: $("py").value,
+        interests: $("pi").value.trim()
+      })
+    });
+    currentUser = data.user;
+    $("profForm").classList.remove("was-validated");
+    nav();
+    toast("Profile saved");
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
+$("skillForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!valid($("skillForm"))) return;
+  const kind = document.querySelector('input[name="kind"]:checked').value;
+  try {
+    const data = await api("/api/skills", {
+      method: "POST",
+      body: JSON.stringify({
+        kind,
+        name: $("sn").value.trim(),
+        cat: $("sc").value,
+        level: $("sl").value,
+        mode: $("sm").value
+      })
+    });
+    currentUser = data.user;
+    $("skillForm").reset(); $("skillForm").classList.remove("was-validated");
+    await R.skills();
+    toast(kind === "teach" ? "Added to skills you teach" : "Added to skills you want to learn");
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
+(async function init() {
+  $("fc").innerHTML = opts(Object.keys(CATS), "All categories");
+  $("sc").innerHTML = opts(Object.keys(CATS), "-- Select category --");
+  $("py").innerHTML = $("ry").innerHTML = opts(YEARS);
+  try {
+    const data = await api("/api/me");
+    currentUser = data.user;
+  } catch {
+    currentUser = null;
+  }
+  const routeFromUrl = (location.hash.replace(/^#/, "") || location.pathname.replace(/^\/+|\/+$/g, "") || "home").toLowerCase();
+  const initialView = VALID_VIEWS.has(routeFromUrl) ? routeFromUrl : "home";
+  await go(initialView, false);
+})();
+</script>
+</body>
+</html>
